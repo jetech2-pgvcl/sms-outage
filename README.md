@@ -17,3 +17,6 @@ Do one update at a time, and reload admin.html after each commit so you build on
 
 ## Access
 A GitHub Pages site is normally public, even from a private repository, and data.js can be downloaded by anyone who can open the site. Get approval before publishing utility data.
+
+## Offline use
+Unzip the folder and open index.html or admin.html in a browser; no internet is needed. After downloading a new data.js in admin.html, replace the old one in this folder and reload the dashboard.

@@ -137,7 +137,7 @@ CAT=new Map(OV.map(o=>[o[5],o[6]]));SMSR=SV.filter(s=>s[7]<=last);
 ALLS=[...SM.values()];LASTT=last;SOL=SOLAR;
 $('lt').textContent=$('ig').checked?'Threshold ignored: SMS and outage are matched on same feeder and same date. A planned outage may also use an unused SMS from up to 7 days earlier. One SMS covers one outage.':'Threshold applied: SMS and outage are matched on same feeder and same date, with actual off time within 30 minutes before or after the SMS scheduled start. One SMS covers one outage.';
 FUT.sort((a,b)=>a[7]-b[7]);
-$('per').textContent=`Outages from ${day(first)} to ${day(last)}`;
+$('per').textContent=`Outages from ${day(O.length?O[0].off:first)} to ${day(last)}`;
 fill('c','Circle',uniq('c'));fill('dv','Division',uniq('dv'));fill('d','Date',[...new Set(O.map(r=>r.day))]);fill('ct','Feeder category',uniq('ct'));fill('ot','Shutdown type',types);
 $('fh').textContent='Future SMS records ('+N(FUT.length)+')';
 $('fut').innerHTML=table(['Shutdown ID','Circle','Division','Substation','Feeder','SMS status','Sched. start','Sched. end'],FUT.map(r=>[r[0],r[1],r[2],r[3],r[4],r[6],tm(r[7]),tm(r[8])]));
@@ -212,5 +212,5 @@ build();
 
 // uploaded data is kept in this browser so the dashboard shows it without replacing data.js
 const store=(mode,fn)=>new Promise((res,rej)=>{const q=indexedDB.open('oms-myvij',1);q.onupgradeneeded=()=>q.result.createObjectStore('d');q.onerror=()=>rej(q.error);q.onsuccess=()=>{const t=q.result.transaction('d',mode),r=fn(t.objectStore('d'));t.oncomplete=()=>{q.result.close();res(r.result)};t.onerror=t.onabort=()=>rej(t.error)}});
-(async()=>{try{const x=await store('readonly',s=>s.get('data'));if(!x)return;x.o.forEach(r=>OM.set(r[0],r));x.s.forEach(r=>SM.set(r[0],r));build();$('per').textContent+=' (includes data uploaded in this browser)'}catch(e){}})();
+(async()=>{try{const x=await store('readonly',s=>s.get('data'));if(!x)return;OM.clear();SM.clear();x.o.forEach(r=>OM.set(r[0],r));x.s.forEach(r=>SM.set(r[0],r));build();$('per').textContent+=' (includes data uploaded in this browser)'}catch(e){}})();
 </script></body></html>
